@@ -31,7 +31,6 @@ Thumbs.db
 
 # TypeScript
 *.tsbuildinfo
-*.tsx
 
 # Package lock
 package-lock.json
