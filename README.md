@@ -1,0 +1,1 @@
+# almaty-trek-guide-2
