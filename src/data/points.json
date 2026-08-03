@@ -1,0 +1,65 @@
+[
+  {
+    "id": "start",
+    "name": "Шымбулак",
+    "type": "start",
+    "lat": 43.1250,
+    "lon": 76.9850,
+    "elevationM": 2260,
+    "description": "Старт маршрута, верхняя станция канатной дороги"
+  },
+  {
+    "id": "pass-talgar",
+    "name": "пер. Талгарский",
+    "type": "pass",
+    "lat": 43.1350,
+    "lon": 77.0150,
+    "elevationM": 3200,
+    "description": "Перевал Талгарский, соединяет долины"
+  },
+  {
+    "id": "camp-left-talgar",
+    "name": "Долина Левого Талгара",
+    "type": "camp",
+    "lat": 43.1400,
+    "lon": 77.0350,
+    "elevationM": 2800,
+    "description": "Место для ночёвки в долине"
+  },
+  {
+    "id": "water-left-talgar",
+    "name": "Ручей (Левый Талгар)",
+    "type": "water",
+    "lat": 43.1380,
+    "lon": 77.0300,
+    "elevationM": 2850,
+    "description": "Источник воды"
+  },
+  {
+    "id": "pass-turistov",
+    "name": "пер. Туристов",
+    "type": "pass",
+    "lat": 43.1450,
+    "lon": 77.0550,
+    "elevationM": 4000,
+    "description": "Перевал Туристов (1А), высшая точка маршрута"
+  },
+  {
+    "id": "lakes-valley",
+    "name": "Озёрная долина",
+    "type": "camp",
+    "lat": 43.1420,
+    "lon": 77.0450,
+    "elevationM": 3400,
+    "description": "Горные озёра, место для ночёвки"
+  },
+  {
+    "id": "bao",
+    "name": "Большое Алматинское озеро",
+    "type": "end",
+    "lat": 43.1150,
+    "lon": 77.0250,
+    "elevationM": 2510,
+    "description": "Финиш маршрута, БАО"
+  }
+]

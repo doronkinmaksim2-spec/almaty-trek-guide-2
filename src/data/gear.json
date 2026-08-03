@@ -1,0 +1,39 @@
+{
+  "required": {
+    "id": "required",
+    "name": "Необходимое",
+    "items": [
+      { "id": "backpack", "name": "Рюкзак (60-80 л)", "weightGrams": 2000 },
+      { "id": "tent", "name": "Палатка (3 сезона)", "weightGrams": 2500 },
+      { "id": "sleeping-bag", "name": "Спальник (-10°C)", "weightGrams": 1500 },
+      { "id": "pad", "name": "Коврик туристический", "weightGrams": 500 },
+      { "id": "boots", "name": "Ботинки треккинговые", "weightGrams": 1200 },
+      { "id": "clothes-rain", "name": "Дождевик/мембрана", "weightGrams": 400 },
+      { "id": "first-aid", "name": "Аптечка", "weightGrams": 300 },
+      { "id": "water-filter", "name": "Фильтр для воды", "weightGrams": 200 },
+      { "id": "headlamp", "name": "Фонарь налобный", "weightGrams": 100 }
+    ]
+  },
+  "recommended": {
+    "id": "recommended",
+    "name": "Желательное",
+    "items": [
+      { "id": "trekking-poles", "name": "Трекинговые палки", "weightGrams": 500 },
+      { "id": "gps", "name": "GPS-навигатор", "weightGrams": 200 },
+      { "id": "powerbank", "name": "Power bank", "weightGrams": 300 },
+      { "id": "sunglasses", "name": "Очки солнцезащитные", "weightGrams": 50 },
+      { "id": "sunscreen", "name": "Крем от загара", "weightGrams": 100 },
+      { "id": "gaiters", "name": "Бахилы/гамаши", "weightGrams": 200 }
+    ]
+  },
+  "optional": {
+    "id": "optional",
+    "name": "Необязательное",
+    "items": [
+      { "id": "camera", "name": "Фотоаппарат", "weightGrams": 500 },
+      { "id": "book", "name": "Книга", "weightGrams": 300 },
+      { "id": "camp-pillow", "name": "Подушка надувная", "weightGrams": 100 },
+      { "id": "tea-set", "name": "Набор для чая", "weightGrams": 200 }
+    ]
+  }
+}
