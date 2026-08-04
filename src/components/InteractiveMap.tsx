@@ -28,12 +28,8 @@ export default function InteractiveMap() {
   useEffect(() => {
     if (!mapContainerRef.current) return;
 
-    // Вычисляем центр карты как среднее из всех точек
     const points = pointsData as unknown as Point[];
-    const centerLat = points.reduce((sum, p) => sum + p.lat, 0) / points.length;
-    const centerLon = points.reduce((sum, p) => sum + p.lon, 0) / points.length;
 
-    // Инициализация карты
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
       style: {
@@ -64,54 +60,42 @@ export default function InteractiveMap() {
           },
         ],
       },
-      center: [centerLon, centerLat],
-      zoom: 11,
-      pitch: terrainEnabled ? 45 : 0,
+      center: [77.03, 43.12],
+      zoom: 12.2,
+      pitch: 60,
       bearing: 0,
     });
 
-    map.addControl(new maplibregl.NavigationControl());
+    map.addControl(new maplibregl.NavigationControl(), 'top-right');
+
+    map.on('error', (e) => {
+      console.warn('map error:', e);
+    });
 
     map.on('load', async () => {
-      // Добавляем рельеф
       if (terrainEnabled) {
-        map.setTerrain({ source: 'dem', exaggeration: 1.5 });
+        map.setTerrain({ source: 'dem', exaggeration: 2 });
       }
 
-      // Загружаем GeoJSON с линией маршрута
       try {
         const response = await fetch(import.meta.env.BASE_URL + 'route.geojson');
         const routeGeoJSON = await response.json();
 
-        // Добавляем источник линии
-        map.addSource('route', {
-          type: 'geojson',
-          data: routeGeoJSON,
-        });
-
-        // Добавляем слой линии
+        map.addSource('route', { type: 'geojson', data: routeGeoJSON });
         map.addLayer({
           id: 'route-line',
           type: 'line',
           source: 'route',
-          layout: {
-            'line-join': 'round',
-            'line-cap': 'round',
-          },
-          paint: {
-            'line-color': '#f97316',
-            'line-width': 4,
-          },
+          layout: { 'line-join': 'round', 'line-cap': 'round' },
+          paint: { 'line-color': '#f97316', 'line-width': 4 },
         });
       } catch (error) {
         console.warn('Не удалось загрузить route.geojson:', error);
       }
 
-      // Добавляем маркеры для точек
       points.forEach((point) => {
         const color = markerColors[point.type] || '#6b7280';
 
-        // Создаём HTML-элемент для маркера
         const el = document.createElement('div');
         el.style.width = '16px';
         el.style.height = '16px';
@@ -121,7 +105,6 @@ export default function InteractiveMap() {
         el.style.boxShadow = '0 2px 4px rgba(0,0,0,0.3)';
         el.style.cursor = 'pointer';
 
-        // Добавляем попап
         const popup = new maplibregl.Popup({ offset: 25 }).setHTML(
           `<strong>${point.name}</strong><br/>Высота: ${point.elevationM} м`
         );
@@ -147,8 +130,8 @@ export default function InteractiveMap() {
     setTerrainEnabled(newState);
 
     if (newState) {
-      mapRef.current.setTerrain({ source: 'dem', exaggeration: 1.5 });
-      mapRef.current.setPitch(45);
+      mapRef.current.setTerrain({ source: 'dem', exaggeration: 2 });
+      mapRef.current.setPitch(60);
     } else {
       mapRef.current.setTerrain(null);
       mapRef.current.setPitch(0);
@@ -159,7 +142,7 @@ export default function InteractiveMap() {
     <section className="py-12 bg-gray-50">
       <div className="container mx-auto px-4">
         <h2 className="text-3xl font-bold text-center mb-6">Интерактивная карта</h2>
-        
+
         <div className="mb-4 flex justify-center">
           <button
             onClick={toggleTerrain}
