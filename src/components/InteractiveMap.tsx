@@ -80,7 +80,7 @@ export default function InteractiveMap() {
 
       // Загружаем GeoJSON с линией маршрута
       try {
-        const response = await fetch('/route.geojson');
+        const response = await fetch(import.meta.env.BASE_URL + 'route.geojson');
         const routeGeoJSON = await response.json();
 
         // Добавляем источник линии
